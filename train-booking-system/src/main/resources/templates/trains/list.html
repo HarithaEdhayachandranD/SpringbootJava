@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Trains</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #0056b3;
+        }
+
+        .add-train {
+            display: inline-block;
+            margin-bottom: 15px;
+            padding: 8px 15px;
+            background-color: #28a745;
+            color: white;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .add-train:hover {
+            background-color: #218838;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        thead {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tbody tr:hover {
+            background-color: #e0f0ff;
+        }
+
+        td a {
+            margin-right: 8px;
+            color: #007bff;
+        }
+
+        td a:hover {
+            color: #0056b3;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead tr {
+                display: none;
+            }
+
+            tbody tr {
+                margin-bottom: 15px;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                padding: 10px;
+            }
+
+            td {
+                padding: 5px 0;
+            }
+
+            td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                display: inline-block;
+                width: 130px;
+            }
+
+            td a {
+                display: inline-block;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+<h1>Trains</h1>
+<a href="/trains/new" class="add-train">Add New Train</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Train ID</th>
+            <th>Name</th>
+            <th>Source</th>
+            <th>Destination</th>
+            <th>Base Price</th>
+            <th>Discount Percentage</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="train : ${trains}">
+            <td data-label="Train ID" th:text="${train.id}"></td>
+            <td data-label="Name" th:text="${train.name}"></td>
+            <td data-label="Source" th:text="${train.source}"></td>
+            <td data-label="Destination" th:text="${train.destination}"></td>
+            <td data-label="Base Price" th:text="${train.basePrice}"></td>
+            <td data-label="Discount %" th:text="${train.discountPercentage}"></td>
+            <td data-label="Actions">
+                <a th:href="@{/trains/edit/{id}(id=${train.id})}">Edit</a>|
+                <a th:href="@{/trains/delete/{id}(id=${train.id})}" onclick="return confirm('Delete this train?');">Delete</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</body>
+</html>

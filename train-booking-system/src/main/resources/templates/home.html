@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Reservation System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #0072ff, #00c6ff);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover { color: #ffeb3b; }
+
+        .hero {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1500048993953-d23a436266cf?auto=format&fit=crop&w=1400&q=60') no-repeat center/cover;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 50, 0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .hero-content a {
+            background: #ffeb3b;
+            color: #000;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .hero-content a:hover { background: #fff176; }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            padding: 60px 40px;
+            background: #f4f9ff;
+            color: #333;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .card h3 {
+            color: #0072ff;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section {
+            max-width: 250px;
+        }
+
+        .footer-section h4 {
+            color: #ffeb3b;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            font-size: 0.9rem;
+            color: #eee;
+            text-decoration: none;
+            display: block;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            nav { flex-direction: column; }
+            .hero-content h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Railway<span style="color:#ffeb3b;">Express</span></div>
+        <ul>
+            <li><a th:href="@{/}">Home</a></li>
+            <li><a th:href="@{/trains}">Trains</a></li>
+            <li><a th:href="@{/tickets}">Tickets</a></li>
+            <li><a th:href="@{/users}">Login</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Book Your Train Tickets Effortlessly</h1>
+            <p>Fast, reliable, and secure railway booking system at your fingertips.</p>
+            <a th:href="@{/tickets}">Book Now</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <a th:href="@{/trains}" style="text-decoration: none;">
+           <div class="card">
+           <h3>Search Trains</h3>
+           <p>Find trains between your preferred stations with real-time availability.</p>
+           </div>
+        </a>
+
+            <a th:href="@{/tickets}" style="text-decoration: none;">
+            <div class="card">
+                <h3>Book Tickets</h3>
+                <p>Easy booking process with instant confirmation and multiple payment options.</p>
+            </div>
+            </a>
+        <div class="card">
+            <h3>Check Status</h3>
+            <p>View ticket details, cancellations, or seat upgrades anytime.</p>
+        </div>
+        <div class="card">
+            <h3>Customer Support</h3>
+            <p>24/7 assistance to make your journey smooth and worry-free.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>📞 Helpline: 1800-111-222</p>
+                <p>✉️ Email: support@railwayexpress.in</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Office Address</h4>
+                <p>Railway Express HQ</p>
+                <p>123 Platform Road, Chennai, India</p>
+                <p>Open: Mon - Sat, 9 AM - 6 PM</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a th:href="@{/privacy}">Privacy Policy</a>
+                <a th:href="@{/terms}">Terms & Conditions</a>
+                <a th:href="@{/contact}">Contact Form</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2025 RailwayExpress. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>

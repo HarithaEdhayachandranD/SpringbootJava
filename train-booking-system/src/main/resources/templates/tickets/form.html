@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Ticket Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Heading at top */
+        h1 {
+            color: #007bff;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Form container */
+        .form-container {
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+
+        /* Labels */
+        label {
+            display: block;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Input fields & select */
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 8px 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        /* Save button */
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        /* Error message */
+        .error {
+            color: #ff0000;
+            background-color: #ffe0e0;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Span display for selected user/train */
+        span {
+            display: inline-block;
+            padding: 8px 10px;
+            background: #e9ecef;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1 th:if="${ticket == null}">Book Ticket</h1>
+    <h1 th:if="${ticket != null}">Edit Ticket</h1>
+
+    <div class="form-container">
+        <!-- Error message -->
+        <div th:if="${error}" class="error">
+            <p th:text="${error}"></p>
+        </div>
+
+        <form th:action="${ticket == null} ? @{/tickets} : @{/tickets/update/{id}(id=${ticket.id})}" method="post">
+            <input type="hidden" name="userId" th:if="${ticket != null}" th:value="${ticket.user.id}"/>
+            <input type="hidden" name="trainId" th:if="${ticket != null}" th:value="${ticket.train.id}"/>
+
+            <label>User:
+                <select name="userId" th:if="${ticket == null}" required>
+                    <option value="">Select User</option>
+                    <option th:each="user : ${users}" th:value="${user.id}" th:text="${user.name}"></option>
+                </select>
+                <span th:if="${ticket != null}" th:text="${ticket.user.name}"></span>
+            </label>
+
+            <label>Train:
+                <select name="trainId" th:if="${ticket == null}" required>
+                    <option value="">Select Train</option>
+                    <option th:each="train : ${trains}" th:value="${train.id}" th:text="${train.name}"></option>
+                </select>
+                <span th:if="${ticket != null}" th:text="${ticket.train.name}"></span>
+            </label>
+
+            <button type="submit">Save</button>
+        </form>
+    </div>
+</body>
+</html>

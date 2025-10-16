@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tickets</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #0056b3;
+        }
+
+        .book-ticket {
+            display: inline-block;
+            margin-bottom: 15px;
+            padding: 8px 15px;
+            background-color: #28a745;
+            color: white;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .book-ticket:hover {
+            background-color: #218838;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        thead {
+            background-color: #007bff;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tbody tr:hover {
+            background-color: #e0f0ff;
+        }
+
+        td a {
+            margin-right: 8px;
+            color: #007bff;
+        }
+
+        td a:hover {
+            color: #0056b3;
+        }
+
+        /* Responsive for small screens */
+        @media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead tr {
+                display: none;
+            }
+
+            tbody tr {
+                margin-bottom: 15px;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                padding: 10px;
+            }
+
+            td {
+                padding: 5px 0;
+            }
+
+            td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                display: inline-block;
+                width: 100px;
+            }
+
+            td a {
+                display: inline-block;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+<h1>Tickets</h1>
+
+<p><a th:href="@{/tickets/new}" class="book-ticket">Book a ticket</a></p>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Train</th>
+            <th>Booking Date</th>
+            <th>Final Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="ticket : ${tickets}">
+            <td data-label="ID" th:text="${ticket.id}"></td>
+            <td data-label="User" th:text="${ticket.user != null} ? ${ticket.user.name} : '—'"></td>
+            <td data-label="Train" th:text="${ticket.train != null} ? ${ticket.train.name} : '—'"></td>
+            <td data-label="Booking Date" th:text="${ticket.bookingDate != null} ? ${#temporals.format(ticket.bookingDate, 'yyyy-MM-dd HH:mm')} : '—'"></td>
+            <td data-label="Final Price" th:text="${ticket.finalPrice}"></td>
+            <td data-label="Actions">
+                <a th:href="@{/tickets/edit/{id}(id=${ticket.id})}">Edit</a>|
+                <a th:href="@{/tickets/delete/{id}(id=${ticket.id})}" onclick="return confirm('Delete this ticket?');">Delete</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</body>
+</html>
